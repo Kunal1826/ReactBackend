@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "R.E.A.C.T.",
+    "_postman_id": "a1b2c3d4-0000-4000-8000-000000000002",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run a Login request first - it auto-saves {{token}} so every other request just works."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "token",   "value": "" },
+    { "key": "issueId", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "const res = pm.response.json();",
+                "pm.collectionVariables.set('token', res.token);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@123\",\n  \"employeeId\": \"EMP-T001\",\n  \"locationId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "const res = pm.response.json();",
+                "pm.collectionVariables.set('token', res.token);",
+                "console.log('Logged in as', res.email, '- token saved');"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lookups",
+      "item": [
+        { "name": "Locations",   "request": { "method": "GET", "url": "{{baseUrl}}/api/lookup/locations" } },
+        { "name": "Categories",  "request": { "method": "GET", "url": "{{baseUrl}}/api/lookup/categories" } },
+        { "name": "Departments", "request": { "method": "GET", "url": "{{baseUrl}}/api/lookup/departments" } }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Create issue",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "const res = pm.response.json();",
+                "pm.collectionVariables.set('issueId', res.id);",
+                "console.log('Created issue', res.ticketNumber);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/issues",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"AC not cooling\",\n  \"description\": \"AC in ODC-101 has been warm all day.\",\n  \"categoryId\": 1,\n  \"locationId\": 2\n}"
+            }
+          }
+        },
+        { "name": "My issues",    "request": { "method": "GET", "url": "{{baseUrl}}/api/issues/my" } },
+        { "name": "Get one issue","request": { "method": "GET", "url": "{{baseUrl}}/api/issues/{{issueId}}" } },
+        { "name": "All issues (admin only)", "request": { "method": "GET", "url": "{{baseUrl}}/api/issues" } },
+        {
+          "name": "Update status - IN_PROGRESS (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/issues/{{issueId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"note\": \"Facilities team notified\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update status - RESOLVED (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/issues/{{issueId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"note\": \"AC repaired by vendor\"\n}"
+            }
+          }
+        },
+        { "name": "Reopen", "request": { "method": "POST", "url": "{{baseUrl}}/api/issues/{{issueId}}/reopen" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "User stats",         "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/user" } },
+        { "name": "Admin stats (admin)","request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/admin" } }
+      ]
+    }
+  ]
+}

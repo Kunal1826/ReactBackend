@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Issue Resolved</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+
+<div style="max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px;">
+
+    <h2 style="color: #16a34a;">Issue Resolved</h2>
+
+    <p>Hi <strong th:text="${issue.reporter.name}">User</strong>,</p>
+
+    <p>Your issue <strong th:text="${issue.ticketNumber}">OD-2026-00001</strong> has been marked as resolved.</p>
+
+    <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px;">Issue details</h3>
+
+    <p><strong>Title:</strong> <span th:text="${issue.title}">Title</span></p>
+    <p><strong>Description:</strong></p>
+    <p style="white-space: pre-wrap;" th:text="${issue.description}">Description</p>
+
+    <h3 style="border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px;">Resolution</h3>
+    <p th:if="${issue.resolutionNote != null}" th:text="${issue.resolutionNote}">Resolution note</p>
+    <p th:if="${issue.resolutionNote == null}">(No note provided)</p>
+
+    <p style="color: #666; margin-top: 20px;">
+        If the issue is not actually resolved, you can reopen it from the R.E.A.C.T. portal.
+    </p>
+
+</div>
+</body>
+</html>

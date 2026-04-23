@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Issue Received</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+
+<div style="max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px;">
+
+    <h2 style="color: #2563eb;">Issue Received</h2>
+
+    <p>Hi <strong th:text="${issue.reporter.name}">User</strong>,</p>
+
+    <p>We have received your issue. Here are the details:</p>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="padding: 5px; color: #666;">Ticket:</td>
+            <td style="padding: 5px;"><strong th:text="${issue.ticketNumber}">OD-2026-00001</strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; color: #666;">Title:</td>
+            <td style="padding: 5px;" th:text="${issue.title}">Title</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; color: #666;">Category:</td>
+            <td style="padding: 5px;" th:text="${issue.category.name}">Category</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; color: #666;">Department:</td>
+            <td style="padding: 5px;" th:text="${issue.category.department.name}">Department</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; color: #666;">Location:</td>
+            <td style="padding: 5px;">
+                <span th:text="${issue.location.building}">Building</span>,
+                Floor <span th:text="${issue.location.floor}">1</span>
+                <span th:if="${issue.location.wing != null}">,
+                    <span th:text="${issue.location.wing}">Wing</span></span>
+                <span th:if="${issue.location.odc != null}">
+                    (<span th:text="${issue.location.odc}">ODC</span>)</span>
+            </td>
+        </tr>
+    </table>
+
+    <p style="margin-top: 20px; color: #666;">You will receive an email when the status changes.</p>
+
+</div>
+</body>
+</html>

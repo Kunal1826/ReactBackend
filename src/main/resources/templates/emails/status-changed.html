@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Status Updated</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
+
+<div style="max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px;">
+
+    <h2 style="color: #0ea5e9;">Status Updated</h2>
+
+    <p>Hi <strong th:text="${issue.reporter.name}">User</strong>,</p>
+
+    <p>The status of your issue
+        <strong th:text="${issue.ticketNumber}">OD-2026-00001</strong>
+        has been updated.</p>
+
+    <p>
+        <span style="background: #e5e7eb; padding: 3px 8px;" th:text="${oldStatus}">OPEN</span>
+        →
+        <span style="background: #dbeafe; padding: 3px 8px;" th:text="${newStatus}">IN_PROGRESS</span>
+    </p>
+
+    <p><strong>Title:</strong> <span th:text="${issue.title}">Title</span></p>
+
+    <div th:if="${issue.resolutionNote != null}"
+         style="background: #f9fafb; padding: 10px; border-left: 3px solid #0ea5e9; margin-top: 15px;">
+        <p style="margin: 0;"><strong>Note:</strong> <span th:text="${issue.resolutionNote}">note</span></p>
+    </div>
+
+</div>
+</body>
+</html>
